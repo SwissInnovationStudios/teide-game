@@ -34,12 +34,12 @@
 
 <!-- Fonts are self-hosted (bundled via src/style.css @font-face → src/fonts/).
      No Google Fonts CDN so the app renders fully offline in the WebView. -->
-  <script type="module" crossorigin src="/teide-game/assets/index-iUSAS-SL.js"></script>
+  <script type="module" crossorigin src="/teide-game/assets/index-CuWpPZs-.js"></script>
   <link rel="modulepreload" crossorigin href="/teide-game/assets/index-CfTNdcJA.js">
-  <link rel="modulepreload" crossorigin href="/teide-game/assets/pois-BcGm1UuV.js">
-  <link rel="modulepreload" crossorigin href="/teide-game/assets/save-lGeoFpf9.js">
-  <link rel="modulepreload" crossorigin href="/teide-game/assets/vegetation-D8PTWYOX.js">
-  <link rel="stylesheet" crossorigin href="/teide-game/assets/index-Ok3xZ70T.css">
+  <link rel="modulepreload" crossorigin href="/teide-game/assets/pois-BH0tk2kn.js">
+  <link rel="modulepreload" crossorigin href="/teide-game/assets/save-CX79gaRY.js">
+  <link rel="modulepreload" crossorigin href="/teide-game/assets/vegetation-CSn5SC0t.js">
+  <link rel="stylesheet" crossorigin href="/teide-game/assets/index-BP1qFV1B.css">
 </head>
 <body>
 
@@ -982,9 +982,12 @@
 </div>
 <!-- /strip:test-mode -->
 
-<!-- First-run onboarding: language pick → welcome + intro story. Shown once
-     (settings.onboardingDone gates it), driven by src/onboarding.js. Sits on
-     top of the welcome screen; the world is frozen behind it. -->
+<!-- First-run onboarding: language pick (only for an unsupported device
+     language) → welcome + the first story slide (GAME-52 C). Shown once
+     (settings.onboardingDone gates it), driven by src/onboarding.js. The main
+     menu's "?" chip reopens it with ALL story slides (+ "Main menu" /
+     "Start tutorial"). Sits on top of the welcome screen; the world is frozen
+     behind it. -->
 <div id="onboarding-overlay" aria-hidden="true">
   <div class="onboarding-panel" role="dialog" aria-modal="true">
     <div class="onboarding-brand">Teide</div>
@@ -998,7 +1001,10 @@
       <h1 id="onboarding-welcome" class="onboarding-welcome" data-i18n="onboarding.welcome">Welcome to the Canaries</h1>
       <p id="onboarding-story-text" class="onboarding-story-text"></p>
       <div id="onboarding-dots" class="onboarding-dots"></div>
-      <button id="onboarding-next" type="button" class="btn-primary onboarding-next"></button>
+      <div class="onboarding-actions">
+        <button id="onboarding-menu" type="button" class="btn-ghost onboarding-menu" data-i18n="onboarding.menu" hidden>Main menu</button>
+        <button id="onboarding-next" type="button" class="btn-primary onboarding-next"></button>
+      </div>
     </div>
   </div>
 </div>
@@ -1025,6 +1031,13 @@
     </button>
     <button class="wallet-chip wallet-chip-btn" type="button" data-welcome-action="shop">
       <span class="material-symbols-outlined wallet-chip-icon">diamond</span><span id="welcome-obsidian">0</span>
+    </button>
+    <!-- GAME-52 C: the full intro story (onboarding.js showStory) — a new player
+         reads only its first slide. Last in the row, right of the ◆ chip
+         (Gabriel): the row stays flush with the latch, the chips move left. -->
+    <button id="welcome-story" class="wallet-chip wallet-chip-btn welcome-story-chip" type="button"
+            data-welcome-action="story" aria-label="The story" data-i18n-aria="menu.story">
+      <span class="material-symbols-outlined wallet-chip-icon">question_mark</span>
     </button>
   </div>
   <div class="welcome-panel" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
